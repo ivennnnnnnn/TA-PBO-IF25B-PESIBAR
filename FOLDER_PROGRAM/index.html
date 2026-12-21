@@ -19,7 +19,7 @@
       <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#F4C430"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>
       <span>Krui<span class="text-gold">.co</span></span>
     </a>
-    <nav class="hidden lg:flex gap-7 text-sm font-medium">
+    <nav class="hidden lg:flex gap-7 text-sm font-medium" aria-label="Navigasi utama">
       <a href="#home" class="nav-l border-b-2 border-gold pb-1">Home</a>
       <a href="#destinasi" class="nav-l hover:text-gold">Destinasi</a>
       <a href="#paket" class="nav-l hover:text-gold">Paket Tour</a>
@@ -31,15 +31,16 @@
     <div class="flex items-center gap-3">
       <a href="https://wa.me/6281234567890" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/70 text-sm font-semibold hover:bg-white/15">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.500.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.500 1 1 0 0 1-.25 1z"/></svg>+62 8xx-xxxx-xxxx</a>
-      <button class="w-10 h-10 rounded-full border border-white/70 flex items-center justify-center hover:bg-white/15" aria-label="Akun"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
-      <button id="mb" class="lg:hidden w-10 h-10 rounded-full border border-white/70 flex items-center justify-center" aria-label="Menu" aria-expanded="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" class="w-10 h-10 rounded-full border border-white/70 flex items-center justify-center hover:bg-white/15" aria-label="Akun"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+      <button type="button" id="mb" class="lg:hidden w-10 h-10 rounded-full border border-white/70 flex items-center justify-center" aria-label="Menu" aria-controls="mm" aria-expanded="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
-  <div id="mm" class="hidden lg:hidden bg-navy text-white px-5 pb-5 text-sm font-medium">
+  <nav id="mm" class="hidden lg:hidden bg-navy text-white px-5 pb-5 text-sm font-medium" aria-label="Navigasi seluler">
     <a class="block py-3 border-b border-white/10" href="#home">Home</a><a class="block py-3 border-b border-white/10" href="#destinasi">Destinasi</a><a class="block py-3 border-b border-white/10" href="#paket">Paket Tour</a><a class="block py-3 border-b border-white/10" href="#surfing">Surfing & Aktivitas</a><a class="block py-3 border-b border-white/10" href="#blog">Blog</a><a class="block py-3 border-b border-white/10" href="#tentang">Tentang Kami</a><a class="block py-3" href="#kontak">Kontak</a>
-  </div>
+  </nav>
 </header>
 
+<main id="konten-utama">
 <!-- HERO -->
 <section id="home" class="relative h-[640px] md:h-[720px] overflow-hidden bg-teal text-white">
   <div id="slides"></div>
@@ -110,7 +111,7 @@
         <h2 class="text-3xl font-extrabold mt-1">Butuh Bantuan?</h2>
         <p class="mt-2 max-w-sm">Tim lokal Krui kami siap merencanakan liburan terbaik Anda.</p>
         <div class="mt-5 flex items-center gap-5 flex-wrap"><a href="https://wa.me/6281234567890" class="px-6 py-2.5 rounded-lg bg-white text-teal font-bold">Hubungi Kami</a><span class="font-semibold">📞 +62 8xx-xxxx-xxxx</span></div></div>
-      <div class="grid grid-cols-3 gap-3 text-center text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-sm">
         <div class="rounded-xl bg-white/15 backdrop-blur p-4"><div class="text-2xl">💰</div><b class="block mt-1">Harga Terbaik</b>Garansi harga terbaik</div>
         <div class="rounded-xl bg-white/15 backdrop-blur p-4"><div class="text-2xl">🎧</div><b class="block mt-1">Layanan 24/7</b>Siap membantu kapan saja</div>
         <div class="rounded-xl bg-white/15 backdrop-blur p-4"><div class="text-2xl">🔒</div><b class="block mt-1">Booking Aman</b>Pesan dengan tenang</div>
@@ -152,6 +153,7 @@
   <p id="nlm" class="text-center text-sm font-semibold text-teal mt-3 min-h-5"></p>
 </section>
 
+</main>
 <!-- FOOTER -->
 <footer class="bg-navy text-white pt-14 pb-6">
   <div class="max-w-7xl mx-auto px-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-8 text-sm">
@@ -163,7 +165,11 @@
     <div><h3 class="font-bold mb-3">Destinasi Utama</h3><ul class="space-y-2"><li>Tanjung Setia</li><li>Pulau Pisang</li><li>Labuhan Jukung</li><li>Pantai Mandiri</li><li>Gigi Hiu Kelumbayan</li></ul></div>
     <div><h3 class="font-bold mb-3">Kontak Kami</h3><ul class="space-y-2"><li>📞 +62 8xx-xxxx-xxxx</li><li>✉️ halo@krui.co</li><li>📍 Krui, Pesisir Barat, Lampung 34871</li></ul></div>
   </div>
-  <div class="max-w-7xl mx-auto px-5 mt-10 pt-5 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs"><span>© 2026 Krui.co. Hak cipta dilindungi.</span><span>Kebijakan Privasi &nbsp;|&nbsp; Syarat & Ketentuan</span></div>
+  <div class="max-w-7xl mx-auto px-5 mt-10 pt-5 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs">
+    <span>© 2026 Krui.co. Hak cipta dilindungi.</span>
+    <span>Proyek TA-PBO-IF25B-PESIBAR · Tim TA PBO IF25B</span>
+    <span>Kebijakan Privasi &nbsp;|&nbsp; Syarat & Ketentuan</span>
+  </div>
 </footer>
 
 <!-- MODAL VIDEO -->

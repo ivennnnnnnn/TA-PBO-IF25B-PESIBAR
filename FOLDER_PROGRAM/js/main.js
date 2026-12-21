@@ -35,12 +35,16 @@ setInterval(()=>{const r=$('#tst');r.scrollLeft+r.clientWidth>=r.scrollWidth-4?r
 
 // Search & filter
 let tabIdx=0;
-$$('#tabs .tab').forEach((t,i)=>t.onclick=e=>{e.preventDefault();$$('#tabs .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');tabIdx=i});
-function filt(spot,info){let l=PKG;if(spot)l=l.filter(p=>p[5]===spot);if(tabIdx===1)l=l.filter(p=>p[6]==='surf');if(tabIdx===3)l=l.filter(p=>p[2]>=20);paket(l);const i=$('#pinfo');i.textContent=info;i.classList.toggle('hidden',!info);$('#paket').scrollIntoView({behavior:'smooth'})}
-$('#sf').onsubmit=e=>{e.preventDefault();const s=$('#sw').value,ci=$('#ci').value,co=$('#co').value;if(ci&&co&&co<ci){alert('Tanggal check out harus setelah check in.');return}
- filt(s,`Hasil untuk: ${s||'semua spot'} • ${$('#gt').value}${ci?' • '+ci+(co?' s/d '+co:''):''}`)};
-$$('.dc').forEach(c=>c.onclick=()=>{$('#sw').value=c.dataset.spot;tabIdx=0;filt(c.dataset.spot,'Paket untuk '+c.dataset.spot)});
-$('#all').onclick=()=>{$('#pinfo').classList.add('hidden');paket(PKG)};
+const tabs=$$('#tabs .tab'),spotSelect=$('#sw');
+DEST.forEach(d=>{if(![...spotSelect.options].some(o=>o.value===d[3]))spotSelect.add(new Option(d[3],d[3]))});
+function filt(spot,info,scroll){let l=PKG;if(spot)l=l.filter(p=>p[5]===spot);if(tabIdx===1)l=l.filter(p=>p[6]==='surf');if(tabIdx===2)l=l.filter(p=>p[6]==='tour');if(tabIdx===3)l=l.filter(p=>p[2]>=20);paket(l);const i=$('#pinfo');i.textContent=info;i.classList.toggle('hidden',!info);if(scroll)$('#paket').scrollIntoView({behavior:'smooth'})}
+function applyFilters(scroll){const spot=spotSelect.value,category=tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,''),info=spot||tabIdx?`Menampilkan ${category.toLowerCase()}${spot?' di '+spot:''}`:'';filt(spot,info,scroll)}
+tabs.forEach((t,i)=>t.onclick=e=>{e.preventDefault();tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');tabIdx=i;applyFilters(false)});
+spotSelect.onchange=()=>applyFilters(false);
+$('#sf').onsubmit=e=>{e.preventDefault();const s=spotSelect.value,ci=$('#ci').value,co=$('#co').value;if(ci&&co&&co<ci){alert('Tanggal check out harus setelah check in.');return}
+ const category=tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,'');filt(s,`Hasil ${category.toLowerCase()}: ${s||'semua spot'} • ${$('#gt').value}${ci?' • '+ci+(co?' s/d '+co:''):''}`,true)};
+$$('.dc').forEach(c=>c.onclick=()=>{spotSelect.value=c.dataset.spot;tabs.forEach(x=>x.classList.remove('on'));tabs[0].classList.add('on');tabIdx=0;filt(c.dataset.spot,'Paket untuk '+c.dataset.spot,true)});
+$('#all').onclick=()=>{spotSelect.value='';tabs.forEach(x=>x.classList.remove('on'));tabs[0].classList.add('on');tabIdx=0;filt('','',false)};
 
 // Navbar, menu, video, newsletter
 const nav=$('#nav');const sc=()=>{const s=scrollY>60;nav.style.background=s?'rgba(7,30,46,.95)':'transparent';nav.style.backdropFilter=s?'blur(8px)':'none'};sc();addEventListener('scroll',sc,{passive:true});

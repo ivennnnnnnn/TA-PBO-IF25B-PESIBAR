@@ -30,21 +30,73 @@ paket(PKG);
 
 // Testimoni
 $('#tst').innerHTML=REV.map(r=>`<div class="lift w-72 bg-white rounded-xl border border-slate-100 shadow-sm p-4"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-teal-mid text-white font-bold flex items-center justify-center">${r[0][0]}</span><div><b class="text-sm">${r[0]}</b><div class="text-gold text-sm" aria-label="5 bintang">★★★★★</div></div></div><p class="mt-3 text-sm text-slate-600">${r[1]}</p></div>`).join('');
-$$('.arr').forEach(b=>b.onclick=()=>{const r=$('#'+b.dataset.t);r.scrollBy({left:b.dataset.d*(r.firstElementChild.offsetWidth+16)*(b.dataset.t==='tst'?1:2),behavior:'smooth'})});
-setInterval(()=>{const r=$('#tst');r.scrollLeft+r.clientWidth>=r.scrollWidth-4?r.scrollTo({left:0,behavior:'smooth'}):r.scrollBy({left:r.firstElementChild.offsetWidth+16,behavior:'smooth'})},6000);
+$$('.arr').forEach(b=>b.onclick=()=>{const r=$('#'+b.dataset.t);if(!r||!r.firstElementChild)return;r.scrollBy({left:b.dataset.d*(r.firstElementChild.offsetWidth+16)*(b.dataset.t==='tst'?1:2),behavior:'smooth'})});
+setInterval(()=>{const r=$('#tst');if(!r||!r.firstElementChild)return;r.scrollLeft+r.clientWidth>=r.scrollWidth-4?r.scrollTo({left:0,behavior:'smooth'}):r.scrollBy({left:r.firstElementChild.offsetWidth+16,behavior:'smooth'})},6000);
 
 // Search & filter
-let tabIdx=0;
-const tabs=$$('#tabs .tab'),spotSelect=$('#sw');
+let tabIdx=0,searchQuery='';
+const tabs=$$('#tabs .tab'),spotSelect=$('#sw'),pinfo=$('#pinfo'),pkGrid=$('#pk');
 DEST.forEach(d=>{if(![...spotSelect.options].some(o=>o.value===d[3]))spotSelect.add(new Option(d[3],d[3]))});
-function filt(spot,info,scroll){let l=PKG;if(spot)l=l.filter(p=>p[5]===spot);if(tabIdx===1)l=l.filter(p=>p[6]==='surf');if(tabIdx===2)l=l.filter(p=>p[6]==='tour');if(tabIdx===3)l=l.filter(p=>p[2]>=20);paket(l);const i=$('#pinfo');i.textContent=info;i.classList.toggle('hidden',!info);if(scroll)$('#paket').scrollIntoView({behavior:'smooth'})}
-function applyFilters(scroll){const spot=spotSelect.value,category=tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,''),info=spot||tabIdx?`Menampilkan ${category.toLowerCase()}${spot?' di '+spot:''}`:'';filt(spot,info,scroll)}
-tabs.forEach((t,i)=>t.onclick=e=>{e.preventDefault();tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');tabIdx=i;applyFilters(false)});
+
+// Filter kategori & pencarian kata kunci interaktif di bagian Paket Tour
+const filterBar=document.createElement('div');
+filterBar.className='mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+filterBar.innerHTML=`
+  <div id="cat-chips" class="flex flex-wrap gap-2">
+    <button type="button" data-cat="0" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-teal text-white border-teal">Semua</button>
+    <button type="button" data-cat="1" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Surfing</button>
+    <button type="button" data-cat="2" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Tour &amp; Ekowisata</button>
+    <button type="button" data-cat="3" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Promo ≥20%</button>
+  </div>
+  <input id="pq" type="search" placeholder="Cari paket atau destinasi..." aria-label="Cari paket atau destinasi" class="w-full sm:w-64 px-4 py-2 rounded-full border border-slate-200 text-sm focus:outline-none focus:border-teal">
+`;
+if(pkGrid&&pkGrid.parentElement){pkGrid.parentElement.insertBefore(filterBar,pinfo)}
+const chips=$$('#cat-chips button'),pqInput=$('#pq');
+
+function syncActiveCat(idx){
+  tabIdx=idx;
+  tabs.forEach((x,i)=>x.classList.toggle('on',i===idx));
+  chips.forEach((c,i)=>{
+    const active=i===idx;
+    c.classList.toggle('bg-teal',active);
+    c.classList.toggle('text-white',active);
+    c.classList.toggle('border-teal',active);
+    c.classList.toggle('bg-white',!active);
+    c.classList.toggle('text-slate-600',!active);
+    c.classList.toggle('border-slate-200',!active);
+  });
+}
+
+function filt(spot,info,scroll){
+  let l=PKG;
+  if(spot)l=l.filter(p=>p[5]===spot);
+  if(tabIdx===1)l=l.filter(p=>p[6]==='surf');
+  if(tabIdx===2)l=l.filter(p=>p[6]==='tour');
+  if(tabIdx===3)l=l.filter(p=>p[2]>=20);
+  const q=searchQuery.trim().toLowerCase();
+  if(q)l=l.filter(p=>p[0].toLowerCase().includes(q)||p[5].toLowerCase().includes(q)||p[1].toLowerCase().includes(q));
+  paket(l);
+  const label=info?`${info} (${l.length} paket)`:(q?`Menampilkan ${l.length} paket untuk "${searchQuery.trim()}"`:'');
+  pinfo.textContent=label;
+  pinfo.classList.toggle('hidden',!label);
+  if(scroll)$('#paket').scrollIntoView({behavior:'smooth'});
+}
+
+function applyFilters(scroll){
+  const spot=spotSelect.value,category=tabs[tabIdx]?tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,''):'Destinasi';
+  const info=spot||tabIdx?`Menampilkan ${category.toLowerCase()}${spot?' di '+spot:''}`:'';
+  filt(spot,info,scroll);
+}
+
+tabs.forEach((t,i)=>t.onclick=e=>{e.preventDefault();syncActiveCat(i);applyFilters(false)});
+chips.forEach(c=>c.onclick=()=>{syncActiveCat(Number(c.dataset.cat));applyFilters(false)});
 spotSelect.onchange=()=>applyFilters(false);
+if(pqInput)pqInput.oninput=e=>{searchQuery=e.target.value;applyFilters(false)};
+
 $('#sf').onsubmit=e=>{e.preventDefault();const s=spotSelect.value,ci=$('#ci').value,co=$('#co').value;if(ci&&co&&co<ci){alert('Tanggal check out harus setelah check in.');return}
- const category=tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,'');filt(s,`Hasil ${category.toLowerCase()}: ${s||'semua spot'} • ${$('#gt').value}${ci?' • '+ci+(co?' s/d '+co:''):''}`,true)};
-$$('.dc').forEach(c=>c.onclick=()=>{spotSelect.value=c.dataset.spot;tabs.forEach(x=>x.classList.remove('on'));tabs[0].classList.add('on');tabIdx=0;filt(c.dataset.spot,'Paket untuk '+c.dataset.spot,true)});
-$('#all').onclick=()=>{spotSelect.value='';tabs.forEach(x=>x.classList.remove('on'));tabs[0].classList.add('on');tabIdx=0;filt('','',false)};
+ const category=tabs[tabIdx]?tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,''):'Destinasi';filt(s,`Hasil ${category.toLowerCase()}: ${s||'semua spot'} • ${$('#gt').value}${ci?' • '+ci+(co?' s/d '+co:''):''}`,true)};
+$$('.dc').forEach(c=>c.onclick=()=>{spotSelect.value=c.dataset.spot;searchQuery='';if(pqInput)pqInput.value='';syncActiveCat(0);filt(c.dataset.spot,'Paket untuk '+c.dataset.spot,true)});
+$('#all').onclick=()=>{spotSelect.value='';searchQuery='';if(pqInput)pqInput.value='';syncActiveCat(0);filt('','',false)};
 
 // Navbar, menu, video, newsletter
 const nav=$('#nav');const sc=()=>{const s=scrollY>60;nav.style.background=s?'rgba(7,30,46,.95)':'transparent';nav.style.backdropFilter=s?'blur(8px)':'none'};sc();addEventListener('scroll',sc,{passive:true});

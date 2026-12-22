@@ -119,6 +119,42 @@ button:active {
   border-color: var(--ocean-border);
 }
 
+.faq-item {
+  background: var(--sand-card);
+  border-color: var(--ocean-border);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.faq-item[open],
+.faq-item:hover {
+  border-color: rgb(19 122 127 / 35%);
+  box-shadow: 0 8px 20px rgb(15 92 102 / 8%);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ocean-light);
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
 #pk > *,
 #dst > *,
 #tst > * {

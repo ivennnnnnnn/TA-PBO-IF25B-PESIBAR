@@ -5,7 +5,11 @@
   --ocean-light: #137a7f;
   --ocean-soft: #eef7f8;
   --ocean-border: rgb(15 92 102 / 14%);
+  --sky-accent: #38bdf8;
+  --sand-bg: #fbf8f3;
+  --sand-card: #fffdf9;
   --sand: #f4c430;
+  --sunset: #f59e0b;
 }
 
 html {
@@ -16,7 +20,7 @@ html {
 body {
   margin: 0;
   overflow-x: hidden;
-  background: #fff;
+  background: var(--sand-bg);
   color: #0f172a;
   font-family: Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -90,6 +94,29 @@ button:active {
 #surfing > div > div:hover {
   background: rgb(255 255 255 / 75%);
   transform: translateY(-2px);
+}
+
+#pk article > div:first-child {
+  aspect-ratio: 16 / 10;
+}
+
+#dst .dc {
+  aspect-ratio: 3 / 4;
+}
+
+#pk article img,
+#dst .dc img,
+.slide img,
+#kontak img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#pk article {
+  background: var(--sand-card);
+  border-color: var(--ocean-border);
 }
 
 #pk > *,

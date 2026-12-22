@@ -182,6 +182,59 @@ button:active {
   scroll-margin-top: 5rem;
 }
 
+#destinasi,
+#paket,
+#kontak,
+#tentang,
+#faq {
+  padding-top: 4.5rem;
+}
+
+#pk {
+  gap: 1.5rem;
+}
+
+#sf {
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+}
+
+#surfing > div {
+  background: var(--sand-card);
+  border-color: var(--ocean-border);
+  padding: 1.5rem 2rem;
+}
+
+#surfing > div > div {
+  padding: 0.25rem 0.5rem;
+  border-left: 2px solid var(--ocean-border);
+  border-radius: 0;
+}
+
+#surfing > div > div:first-child {
+  border-left: none;
+}
+
+#surfing > div > div:hover {
+  background: transparent;
+  transform: none;
+}
+
+@media (max-width: 1024px) {
+  #destinasi,
+  #paket,
+  #kontak,
+  #tentang,
+  #faq {
+    padding-top: 3.5rem;
+  }
+
+  #surfing > div > div {
+    border-left: none;
+    padding: 0.25rem 0;
+  }
+}
+
 #home {
   min-height: 36rem;
   background: linear-gradient(160deg, #162d36 0%, #1e5259 60%, #2a6a70 100%);

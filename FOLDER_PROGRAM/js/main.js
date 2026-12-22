@@ -102,8 +102,6 @@ $('#all').onclick=()=>{spotSelect.value='';searchQuery='';if(pqInput)pqInput.val
 const nav=$('#nav');const sc=()=>{const s=scrollY>60;nav.style.background=s?'rgba(7,30,46,.95)':'transparent';nav.style.backdropFilter=s?'blur(8px)':'none'};sc();addEventListener('scroll',sc,{passive:true});
 $('#mb').onclick=()=>{const h=$('#mm').classList.toggle('hidden');$('#mb').setAttribute('aria-expanded',!h)};
 $$('#mm a').forEach(a=>a.onclick=()=>$('#mm').classList.add('hidden'));
-const akunBtn=$('button[aria-label="Akun"]');
-if(akunBtn)akunBtn.onclick=()=>{alert('Fitur akun & riwayat pemesanan akan segera hadir. Silakan hubungi tim kami via WhatsApp untuk pemesanan paket.')};
 const vm=$('#vm');
 function vo(){$('#vb').innerHTML=VIDEO_URL?`<iframe class="w-full h-full" src="${VIDEO_URL}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Video Krui"></iframe>`:'<div class="w-full h-full flex items-center justify-center text-white text-center p-6">Video wisata Krui akan segera hadir.<br>(Isi variabel VIDEO_URL pada script.)</div>';vm.classList.remove('hidden');vm.classList.add('flex')}
 function vx(){vm.classList.add('hidden');vm.classList.remove('flex');$('#vb').innerHTML=''}

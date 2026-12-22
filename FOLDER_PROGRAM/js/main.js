@@ -19,13 +19,65 @@ $('#dst').innerHTML=DEST.map(d=>`<a href="#paket" data-spot="${d[3]}" class="dc 
  <div class="absolute bottom-3 left-4 right-4 text-white"><b class="block">${d[0]}</b><span class="text-xs">${d[1]}</span></div>
  <span class="absolute bottom-3 right-3 w-7 h-7 rounded-full bg-white/25 backdrop-blur flex items-center justify-center text-xs">📍</span></a>`).join('');
 
+// Modal detail paket
+const dm=document.createElement('div');
+dm.id='dm';
+dm.className='hidden fixed inset-0 z-[60] bg-black/75 items-center justify-center p-4';
+dm.setAttribute('role','dialog');
+dm.setAttribute('aria-modal','true');
+dm.setAttribute('aria-label','Detail paket wisata');
+dm.innerHTML=`<div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+  <div class="relative h-48 bg-gradient-to-br from-teal-mid to-teal">
+    <img id="dm-img" alt="" class="w-full h-full object-cover" onerror="${FB}">
+    <button type="button" id="dm-close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 text-white text-xl leading-none flex items-center justify-center hover:bg-black/70" aria-label="Tutup">&times;</button>
+    <span id="dm-disc" class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#EF4444] text-white text-xs font-bold"></span>
+  </div>
+  <div class="p-5">
+    <p id="dm-spot" class="text-xs font-bold uppercase tracking-wider text-teal"></p>
+    <h3 id="dm-title" class="text-xl font-extrabold text-slate-900 mt-1"></h3>
+    <p id="dm-dur" class="text-sm text-slate-500 mt-1"></p>
+    <div class="mt-4 p-3 rounded-xl bg-[#eef7f8] text-sm text-slate-700 space-y-1">
+      <p>✔ Pemandu lokal berpengalaman</p>
+      <p>✔ Dokumentasi foto &amp; tips spot terbaik</p>
+      <p>✔ Jadwal fleksibel sesuai cuaca &amp; ombak</p>
+    </div>
+    <div class="mt-4 flex items-end justify-between">
+      <div><s id="dm-old" class="block text-xs text-slate-400"></s><b id="dm-price" class="text-2xl text-teal"></b></div>
+      <a id="dm-wa" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-teal-mid">Pesan via WA</a>
+    </div>
+  </div>
+</div>`;
+document.body.appendChild(dm);
+const closeDm=()=>{dm.classList.add('hidden');dm.classList.remove('flex')};
+$('#dm-close').onclick=closeDm;
+dm.onclick=e=>{if(e.target===dm)closeDm()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDm()});
+
+function openDetail(p){
+  const n=p[3]*(100-p[2])/100;
+  $('#dm-img').src=U(p[4]);
+  $('#dm-img').alt=p[0];
+  $('#dm-disc').textContent=`${p[2]}% OFF`;
+  $('#dm-spot').textContent=`📍 ${p[5]} • ${p[6]==='surf'?'Surfing':'Tour & Ekowisata'}`;
+  $('#dm-title').textContent=p[0];
+  $('#dm-dur').textContent=`🕒 Durasi: ${p[1]}`;
+  $('#dm-old').textContent=rp(p[3]);
+  $('#dm-price').textContent=rp(n);
+  $('#dm-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Halo Krui.co, saya tertarik paket '+p[0]+' ('+p[1]+') '+rp(n))}`;
+  dm.classList.remove('hidden');
+  dm.classList.add('flex');
+}
+
 // Paket
-function paket(list){$('#pk').innerHTML=list.length?list.map(p=>{const n=p[3]*(100-p[2])/100;return `<article class="fade zoom lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+function paket(list){$('#pk').innerHTML=list.length?list.map((p,idx)=>{const n=p[3]*(100-p[2])/100;return `<article class="fade zoom lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
  <div class="relative h-44 bg-gradient-to-br from-teal-mid to-teal overflow-hidden"><img src="${U(p[4])}" alt="${p[0]}" loading="lazy" class="w-full h-full object-cover" onerror="${FB}">
  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#EF4444] text-white text-xs font-bold">${p[2]}% OFF</span></div>
  <div class="p-4"><h3 class="font-bold">${p[0]}</h3><div class="mt-2 flex items-end justify-between"><span class="text-xs text-slate-500">🕒 ${p[1]}</span>
  <span class="text-right"><s class="block text-xs text-slate-400">${rp(p[3])}</s><b class="text-teal text-lg">${rp(n)}</b></span></div>
- <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Halo Krui.co, saya tertarik paket '+p[0]+' ('+p[1]+') '+rp(n))}" class="mt-3 block text-center py-2 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-teal-mid">Pesan / Detail</a></div></article>`}).join(''):'<p class="col-span-full text-center text-slate-500 py-10">Belum ada paket yang cocok. Coba pilih spot lain atau hubungi kami.</p>'}
+ <div class="mt-3 grid grid-cols-2 gap-2">
+ <button type="button" data-idx="${idx}" class="btn-detail py-2 rounded-lg border border-teal text-teal text-sm font-semibold hover:bg-[#eef7f8]">Lihat Detail</button>
+ <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Halo Krui.co, saya tertarik paket '+p[0]+' ('+p[1]+') '+rp(n))}" class="text-center py-2 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-teal-mid">Pesan WA</a></div></div></article>`}).join(''):'<p class="col-span-full text-center text-slate-500 py-10">Belum ada paket yang cocok. Coba pilih spot lain atau hubungi kami.</p>';
+ $$('.btn-detail').forEach(b=>b.onclick=()=>{const p=list[Number(b.dataset.idx)];if(p)openDetail(p)})}
 paket(PKG);
 
 // Testimoni

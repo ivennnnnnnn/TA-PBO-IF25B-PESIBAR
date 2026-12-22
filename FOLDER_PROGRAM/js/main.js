@@ -86,24 +86,33 @@ $$('.arr').forEach(b=>b.onclick=()=>{const r=$('#'+b.dataset.t);if(!r||!r.firstE
 setInterval(()=>{const r=$('#tst');if(!r||!r.firstElementChild)return;r.scrollLeft+r.clientWidth>=r.scrollWidth-4?r.scrollTo({left:0,behavior:'smooth'}):r.scrollBy({left:r.firstElementChild.offsetWidth+16,behavior:'smooth'})},6000);
 
 // Search & filter
-let tabIdx=0,searchQuery='';
+let tabIdx=0,searchQuery='',sortBy='default';
 const tabs=$$('#tabs .tab'),spotSelect=$('#sw'),pinfo=$('#pinfo'),pkGrid=$('#pk');
 DEST.forEach(d=>{if(![...spotSelect.options].some(o=>o.value===d[3]))spotSelect.add(new Option(d[3],d[3]))});
 
-// Filter kategori & pencarian kata kunci interaktif di bagian Paket Tour
+// Filter kategori, pencarian, & pengurutan interaktif di bagian Paket Tour
 const filterBar=document.createElement('div');
-filterBar.className='mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+filterBar.className='mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3';
 filterBar.innerHTML=`
-  <div id="cat-chips" class="flex flex-wrap gap-2">
+  <div id="cat-chips" class="flex flex-wrap items-center gap-2">
     <button type="button" data-cat="0" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-teal text-white border-teal">Semua</button>
     <button type="button" data-cat="1" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Surfing</button>
     <button type="button" data-cat="2" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Tour &amp; Ekowisata</button>
     <button type="button" data-cat="3" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Promo ≥20%</button>
+    <button type="button" id="preset" class="hidden px-3 py-1.5 rounded-full text-xs font-semibold text-[#EF4444] border border-[#EF4444]/30 hover:bg-[#EF4444]/5">Reset Filter</button>
   </div>
-  <input id="pq" type="search" placeholder="Cari paket atau destinasi..." aria-label="Cari paket atau destinasi" class="w-full sm:w-64 px-4 py-2 rounded-full border border-slate-200 text-sm focus:outline-none focus:border-teal">
+  <div class="flex flex-col sm:flex-row gap-2">
+    <input id="pq" type="search" placeholder="Cari paket atau destinasi..." aria-label="Cari paket atau destinasi" class="w-full sm:w-56 px-4 py-2 rounded-full border border-slate-200 text-sm bg-white focus:outline-none focus:border-teal">
+    <select id="psort" aria-label="Urutkan paket" class="px-4 py-2 rounded-full border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:border-teal">
+      <option value="default">Urutkan: Rekomendasi</option>
+      <option value="price-asc">Harga: Terendah</option>
+      <option value="price-desc">Harga: Tertinggi</option>
+      <option value="disc-desc">Diskon: Terbesar</option>
+    </select>
+  </div>
 `;
 if(pkGrid&&pkGrid.parentElement){pkGrid.parentElement.insertBefore(filterBar,pinfo)}
-const chips=$$('#cat-chips button'),pqInput=$('#pq');
+const chips=$$('#cat-chips button[data-cat]'),pqInput=$('#pq'),psort=$('#psort'),preset=$('#preset');
 
 function syncActiveCat(idx){
   tabIdx=idx;
@@ -120,13 +129,18 @@ function syncActiveCat(idx){
 }
 
 function filt(spot,info,scroll){
-  let l=PKG;
+  let l=[...PKG];
   if(spot)l=l.filter(p=>p[5]===spot);
   if(tabIdx===1)l=l.filter(p=>p[6]==='surf');
   if(tabIdx===2)l=l.filter(p=>p[6]==='tour');
   if(tabIdx===3)l=l.filter(p=>p[2]>=20);
   const q=searchQuery.trim().toLowerCase();
   if(q)l=l.filter(p=>p[0].toLowerCase().includes(q)||p[5].toLowerCase().includes(q)||p[1].toLowerCase().includes(q));
+  const net=p=>p[3]*(100-p[2])/100;
+  if(sortBy==='price-asc')l.sort((a,b)=>net(a)-net(b));
+  if(sortBy==='price-desc')l.sort((a,b)=>net(b)-net(a));
+  if(sortBy==='disc-desc')l.sort((a,b)=>b[2]-a[2]);
+  if(preset)preset.classList.toggle('hidden',!(spot||tabIdx||q||sortBy!=='default'));
   paket(l);
   const label=info?`${info} (${l.length} paket)`:(q?`Menampilkan ${l.length} paket untuk "${searchQuery.trim()}"`:'');
   pinfo.textContent=label;
@@ -144,6 +158,8 @@ tabs.forEach((t,i)=>t.onclick=e=>{e.preventDefault();syncActiveCat(i);applyFilte
 chips.forEach(c=>c.onclick=()=>{syncActiveCat(Number(c.dataset.cat));applyFilters(false)});
 spotSelect.onchange=()=>applyFilters(false);
 if(pqInput)pqInput.oninput=e=>{searchQuery=e.target.value;applyFilters(false)};
+if(psort)psort.onchange=e=>{sortBy=e.target.value;applyFilters(false)};
+if(preset)preset.onclick=()=>{spotSelect.value='';searchQuery='';sortBy='default';if(pqInput)pqInput.value='';if(psort)psort.value='default';syncActiveCat(0);filt('','',false)};
 
 $('#sf').onsubmit=e=>{e.preventDefault();const s=spotSelect.value,ci=$('#ci').value,co=$('#co').value;if(ci&&co&&co<ci){alert('Tanggal check out harus setelah check in.');return}
  const category=tabs[tabIdx]?tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,''):'Destinasi';filt(s,`Hasil ${category.toLowerCase()}: ${s||'semua spot'} • ${$('#gt').value}${ci?' • '+ci+(co?' s/d '+co:''):''}`,true)};

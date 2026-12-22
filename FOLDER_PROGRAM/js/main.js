@@ -68,16 +68,36 @@ function openDetail(p){
   dm.classList.add('flex');
 }
 
+// Favorit (localStorage)
+const FAV_KEY='krui_fav_pkgs';
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');if(!Array.isArray(favs))favs=[]}catch{favs=[]}
+let onlyFav=false;
+const saveFavs=()=>{try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch{}};
+function updateFavChip(){
+  const fc=$('#fav-chip');
+  if(!fc)return;
+  fc.textContent=`♥ Favorit (${favs.length})`;
+  fc.classList.toggle('bg-[#EF4444]',onlyFav);
+  fc.classList.toggle('text-white',onlyFav);
+  fc.classList.toggle('border-[#EF4444]',onlyFav);
+  fc.classList.toggle('bg-white',!onlyFav);
+  fc.classList.toggle('text-slate-600',!onlyFav);
+  fc.classList.toggle('border-slate-200',!onlyFav);
+}
+
 // Paket
-function paket(list){$('#pk').innerHTML=list.length?list.map((p,idx)=>{const n=p[3]*(100-p[2])/100;return `<article class="fade zoom lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+function paket(list){$('#pk').innerHTML=list.length?list.map((p,idx)=>{const n=p[3]*(100-p[2])/100,isFav=favs.includes(p[0]);return `<article class="fade zoom lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
  <div class="relative h-44 bg-gradient-to-br from-teal-mid to-teal overflow-hidden"><img src="${U(p[4])}" alt="${p[0]}" loading="lazy" class="w-full h-full object-cover" onerror="${FB}">
+ <button type="button" data-fav="${p[0]}" aria-label="Simpan ${p[0]} ke favorit" class="btn-fav absolute top-3 left-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur flex items-center justify-center text-sm shadow ${isFav?'text-[#EF4444]':'text-slate-400 hover:text-[#EF4444]'}">${isFav?'♥':'♡'}</button>
  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#EF4444] text-white text-xs font-bold">${p[2]}% OFF</span></div>
  <div class="p-4"><h3 class="font-bold">${p[0]}</h3><div class="mt-2 flex items-end justify-between"><span class="text-xs text-slate-500">🕒 ${p[1]}</span>
  <span class="text-right"><s class="block text-xs text-slate-400">${rp(p[3])}</s><b class="text-teal text-lg">${rp(n)}</b></span></div>
  <div class="mt-3 grid grid-cols-2 gap-2">
  <button type="button" data-idx="${idx}" class="btn-detail py-2 rounded-lg border border-teal text-teal text-sm font-semibold hover:bg-[#eef7f8]">Lihat Detail</button>
- <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Halo Krui.co, saya tertarik paket '+p[0]+' ('+p[1]+') '+rp(n))}" class="text-center py-2 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-teal-mid">Pesan WA</a></div></div></article>`}).join(''):'<p class="col-span-full text-center text-slate-500 py-10">Belum ada paket yang cocok. Coba pilih spot lain atau hubungi kami.</p>';
- $$('.btn-detail').forEach(b=>b.onclick=()=>{const p=list[Number(b.dataset.idx)];if(p)openDetail(p)})}
+ <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Halo Krui.co, saya tertarik paket '+p[0]+' ('+p[1]+') '+rp(n))}" class="text-center py-2 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-teal-mid">Pesan WA</a></div></div></article>`}).join(''):`<p class="col-span-full text-center text-slate-500 py-10">${onlyFav?'Belum ada paket favorit yang disimpan. Klik ikon ♡ pada paket pilihan Anda.':'Belum ada paket yang cocok. Coba pilih spot lain atau hubungi kami.'}</p>`;
+ $$('.btn-detail').forEach(b=>b.onclick=()=>{const p=list[Number(b.dataset.idx)];if(p)openDetail(p)});
+ $$('.btn-fav').forEach(b=>b.onclick=()=>{const name=b.dataset.fav;favs=favs.includes(name)?favs.filter(x=>x!==name):[...favs,name];saveFavs();updateFavChip();if(typeof applyFilters==='function')applyFilters(false)})}
 paket(PKG);
 
 // Testimoni
@@ -99,6 +119,7 @@ filterBar.innerHTML=`
     <button type="button" data-cat="1" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Surfing</button>
     <button type="button" data-cat="2" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Tour &amp; Ekowisata</button>
     <button type="button" data-cat="3" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-teal">Promo ≥20%</button>
+    <button type="button" id="fav-chip" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-600 border-slate-200 hover:border-[#EF4444]">♥ Favorit (${favs.length})</button>
     <button type="button" id="preset" class="hidden px-3 py-1.5 rounded-full text-xs font-semibold text-[#EF4444] border border-[#EF4444]/30 hover:bg-[#EF4444]/5">Reset Filter</button>
   </div>
   <div class="flex flex-col sm:flex-row gap-2">
@@ -134,13 +155,14 @@ function filt(spot,info,scroll){
   if(tabIdx===1)l=l.filter(p=>p[6]==='surf');
   if(tabIdx===2)l=l.filter(p=>p[6]==='tour');
   if(tabIdx===3)l=l.filter(p=>p[2]>=20);
+  if(onlyFav)l=l.filter(p=>favs.includes(p[0]));
   const q=searchQuery.trim().toLowerCase();
   if(q)l=l.filter(p=>p[0].toLowerCase().includes(q)||p[5].toLowerCase().includes(q)||p[1].toLowerCase().includes(q));
   const net=p=>p[3]*(100-p[2])/100;
   if(sortBy==='price-asc')l.sort((a,b)=>net(a)-net(b));
   if(sortBy==='price-desc')l.sort((a,b)=>net(b)-net(a));
   if(sortBy==='disc-desc')l.sort((a,b)=>b[2]-a[2]);
-  if(preset)preset.classList.toggle('hidden',!(spot||tabIdx||q||sortBy!=='default'));
+  if(preset)preset.classList.toggle('hidden',!(spot||tabIdx||onlyFav||q||sortBy!=='default'));
   paket(l);
   const label=info?`${info} (${l.length} paket)`:(q?`Menampilkan ${l.length} paket untuk "${searchQuery.trim()}"`:'');
   pinfo.textContent=label;
@@ -159,7 +181,9 @@ chips.forEach(c=>c.onclick=()=>{syncActiveCat(Number(c.dataset.cat));applyFilter
 spotSelect.onchange=()=>applyFilters(false);
 if(pqInput)pqInput.oninput=e=>{searchQuery=e.target.value;applyFilters(false)};
 if(psort)psort.onchange=e=>{sortBy=e.target.value;applyFilters(false)};
-if(preset)preset.onclick=()=>{spotSelect.value='';searchQuery='';sortBy='default';if(pqInput)pqInput.value='';if(psort)psort.value='default';syncActiveCat(0);filt('','',false)};
+const favChip=$('#fav-chip');
+if(favChip)favChip.onclick=()=>{onlyFav=!onlyFav;updateFavChip();applyFilters(false)};
+if(preset)preset.onclick=()=>{onlyFav=false;updateFavChip();spotSelect.value='';searchQuery='';sortBy='default';if(pqInput)pqInput.value='';if(psort)psort.value='default';syncActiveCat(0);filt('','',false)};
 
 $('#sf').onsubmit=e=>{e.preventDefault();const s=spotSelect.value,ci=$('#ci').value,co=$('#co').value;if(ci&&co&&co<ci){alert('Tanggal check out harus setelah check in.');return}
  const category=tabs[tabIdx]?tabs[tabIdx].textContent.trim().replace(/^\S+\s*/,''):'Destinasi';filt(s,`Hasil ${category.toLowerCase()}: ${s||'semua spot'} • ${$('#gt').value}${ci?' • '+ci+(co?' s/d '+co:''):''}`,true)};

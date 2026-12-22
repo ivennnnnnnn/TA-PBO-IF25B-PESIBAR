@@ -4,355 +4,587 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Krui.co • Wisata Pantai, Surfing & Ekowisata Pesisir Barat, Lampung</title>
+  <title>Krui.co — Wisata Pantai, Surfing &amp; Ekowisata Pesisir Barat, Lampung</title>
   <meta name="description"
-    content="Krui.co - paket tour, surfing kelas dunia Tanjung Setia, Pulau Pisang, dan penginapan di Krui, Pesisir Barat, Lampung.">
+    content="Krui.co — paket tour, surfing kelas dunia Tanjung Setia, Pulau Pisang, dan penginapan di Krui, Pesisir Barat, Lampung.">
+  <meta name="theme-color" content="#071E2E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230F5C66'/%3E%3Ccircle cx='27.5' cy='12.5' r='4.5' fill='%23F4B860'/%3E%3Cpath d='M6 25c4.2-3.6 8.2-3.6 12.4 0s8.2 3.6 12.4 0' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/images/hero-1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { teal: { DEFAULT: '#0F5C66', mid: '#137A7F' }, gold: '#F4C430', navy: '#071E2E' }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { DEFAULT: '#0F5C66', mid: '#137A7F' },
+            gold: '#F4B860',
+            navy: '#071E2E'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-
-  <!-- NAVBAR -->
-  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 backdrop-blur-[2px]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between text-white">
-      <a href="#home" class="flex items-center gap-2.5 font-extrabold text-2xl tracking-tight" aria-label="Krui.co">
-        <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="#F4C430" aria-hidden="true">
-          <path
-            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z" />
+  <!-- ================= HEADER ================= -->
+  <header id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="Krui.co — Beranda">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#137A7F" />
+              <stop offset="1" stop-color="#0F5C66" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="url(#brandGrad)" />
+          <circle cx="27.5" cy="12.5" r="4.5" fill="#F4B860" />
+          <path d="M6 24.5c4.2-3.6 8.2-3.6 12.4 0s8.2 3.6 12.4 0c.9-.8 1.8-1.2 2.7-1.3" fill="none"
+            stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M6 31c4.2-3.6 8.2-3.6 12.4 0s8.2 3.6 12.4 0" fill="none" stroke="#9FE0DB" stroke-width="2.2"
+            stroke-linecap="round" opacity=".85" />
         </svg>
-        <span>Krui<span class="text-gold">.co</span></span>
+        <span class="brand-name">Krui<span>.co</span></span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium" aria-label="Navigasi utama">
-        <a href="#home" class="nav-l border-b-2 border-gold pb-1">Home</a>
-        <a href="#destinasi" class="nav-l pb-1 border-b-2 border-transparent hover:text-gold">Destinasi</a>
-        <a href="#paket" class="nav-l pb-1 border-b-2 border-transparent hover:text-gold">Paket Tour</a>
-        <a href="#tentang" class="nav-l pb-1 border-b-2 border-transparent hover:text-gold">Ulasan</a>
-        <a href="#kontak" class="nav-l pb-1 border-b-2 border-transparent hover:text-gold">Kontak</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#destinasi">Destinasi</a>
+        <a href="#paket">Paket Tour</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#kontak">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"
-          class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/60 bg-white/10 text-sm font-semibold hover:bg-white/20 hover:border-white">
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <div class="nav-actions">
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="nav-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
-              d="M6.6 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.500.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.500 1 1 0 0 1-.25 1z" />
+              d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.58-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42" />
           </svg>
-          <span>WhatsApp</span>
+          <span>Pesan Trip</span>
         </a>
-        <button type="button" id="mb"
-          class="lg:hidden w-10 h-10 rounded-full border border-white/60 bg-white/10 flex items-center justify-center hover:bg-white/20"
-          aria-label="Menu" aria-controls="mm" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+        <button type="button" id="mb" class="menu-toggle" aria-label="Buka menu" aria-controls="mm"
+          aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" />
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </div>
     </div>
 
-    <nav id="mm"
-      class="hidden lg:hidden bg-navy/95 backdrop-blur-md text-white px-5 pb-5 pt-2 text-sm font-medium border-t border-white/10"
-      aria-label="Navigasi seluler">
-      <a class="block py-3 border-b border-white/10 hover:text-gold" href="#home">Home</a>
-      <a class="block py-3 border-b border-white/10 hover:text-gold" href="#destinasi">Destinasi</a>
-      <a class="block py-3 border-b border-white/10 hover:text-gold" href="#paket">Paket Tour</a>
-      <a class="block py-3 border-b border-white/10 hover:text-gold" href="#tentang">Ulasan</a>
-      <a class="block py-3 hover:text-gold" href="#kontak">Kontak</a>
+    <nav id="mm" class="hidden lg:hidden mobile-menu" aria-label="Navigasi seluler">
+      <a href="#home">Beranda</a>
+      <a href="#destinasi">Destinasi</a>
+      <a href="#paket">Paket Tour</a>
+      <a href="#tentang">Tentang Krui</a>
+      <a href="#ulasan">Ulasan</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="mobile-menu-cta">Pesan via
+        WhatsApp</a>
     </nav>
   </header>
 
+
   <main id="konten-utama">
-    <!-- HERO -->
-    <section id="home" class="relative h-[640px] md:h-[720px] overflow-hidden bg-teal text-white">
-      <div id="slides"></div>
-      <div class="absolute inset-0"
-        style="background:linear-gradient(90deg,rgba(7,30,46,.7),rgba(7,30,46,.15) 70%),linear-gradient(0deg,rgba(7,30,46,.35),transparent 40%)">
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero" aria-label="Sambutan Krui.co">
+      <div id="slides" class="hero-slides"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <span class="hero-badge"><span class="hero-badge-dot"></span>Pesisir Barat · Lampung</span>
+        <h1 class="hero-title">Temukan <em>Liburan Impian</em> Anda di Krui</h1>
+        <p class="hero-lead">Pantai perawan, ombak surfing kelas dunia di Tanjung Setia, dan ketenangan Pulau
+          Pisang. Jelajahi Pesisir Barat bersama tim lokal yang tahu setiap spot terbaiknya.</p>
+        <div class="hero-actions">
+          <a href="#paket" class="btn btn-sunset">Jelajahi Paket
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <button type="button" id="pv" class="btn btn-glass">
+            <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg></span>
+            Tonton Video
+          </button>
+        </div>
+        <ul class="hero-highlights">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12 4 4 10-10" />
+            </svg>Surfing kelas dunia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12 4 4 10-10" />
+            </svg>Pulau &amp; snorkeling</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12 4 4 10-10" />
+            </svg>Ekowisata TNBBS</li>
+        </ul>
       </div>
-      <div class="relative z-10 max-w-7xl mx-auto px-5 h-full flex flex-col justify-center pb-24 pt-10">
-        <span class="w-fit px-4 py-1.5 rounded-full bg-teal-mid/90 text-xs font-bold tracking-wider">JELAJAHI SURGA
-          PESISIR BARAT</span>
-        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-2xl"
-          style="text-shadow:0 2px 14px rgba(0,0,0,.45)">Temukan <span
-            class="relative inline-block text-gold italic">Liburan Impian<svg class="absolute left-0 -bottom-2 w-full"
-              height="10" viewBox="0 0 200 10" preserveAspectRatio="none">
-              <path d="M2 7C50 1 120 1 198 6" stroke="#F4C430" stroke-width="3" fill="none" stroke-linecap="round" />
-            </svg></span> Anda di Krui</h1>
-        <p class="mt-5 text-lg max-w-md" style="text-shadow:0 1px 8px rgba(0,0,0,.5)">Pantai perawan, ombak surfing
-          kelas dunia, dan Pulau Pisang. Mari wujudkan perjalanan terbaik Anda di Pesisir Barat, Lampung.</p>
-        <div class="mt-7 flex items-center gap-5 flex-wrap">
-          <a href="#paket"
-            class="flex items-center gap-2 px-6 py-3 rounded-full bg-teal-mid hover:bg-teal font-semibold shadow-lg">Jelajahi
-            Sekarang <span
-              class="w-6 h-6 rounded-full bg-white text-teal flex items-center justify-center text-sm">→</span></a>
-          <button id="pv" class="flex items-center gap-3 font-semibold"><span
-              class="w-11 h-11 rounded-full bg-white text-teal flex items-center justify-center shadow-lg">▶</span>Tonton
-            Video</button>
+
+      <div id="dots" class="hero-dots" aria-label="Pilih slide"></div>
+    </section>
+
+    <!-- ================= PENCARIAN ================= -->
+    <section class="search-section" aria-label="Pencarian paket wisata">
+      <div class="container">
+        <div class="search-card">
+          <div id="tabs" class="search-tabs" role="tablist" aria-label="Kategori wisata">
+            <button type="button" class="tab on">Destinasi</button>
+            <button type="button" class="tab">Aktivitas Surfing</button>
+            <button type="button" class="tab">Paket Tour</button>
+            <button type="button" class="tab">Promo</button>
+          </div>
+          <form id="sf" class="search-form">
+            <label class="field">
+              <span>Mau ke mana?</span>
+              <select id="sw">
+                <option value="">Semua spot</option>
+                <option>Tanjung Setia</option>
+                <option>Pulau Pisang</option>
+                <option>Labuhan Jukung</option>
+                <option>Mandiri</option>
+                <option>Gigi Hiu</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Check in</span>
+              <input id="ci" type="date">
+            </label>
+            <label class="field">
+              <span>Check out</span>
+              <input id="co" type="date">
+            </label>
+            <label class="field">
+              <span>Jumlah tamu</span>
+              <select id="gt">
+                <option>1 Dewasa</option>
+                <option selected>2 Dewasa</option>
+                <option>2 Dewasa, 1 Anak</option>
+                <option>4 Dewasa</option>
+                <option>6+ Rombongan</option>
+              </select>
+            </label>
+            <button type="submit" class="search-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <span>Cari</span>
+            </button>
+          </form>
         </div>
       </div>
-      <div id="dots" class="absolute right-5 md:right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3"></div>
-      <svg class="absolute bottom-0 w-full h-12 z-10 text-white" viewBox="0 0 100 10" preserveAspectRatio="none"
-        fill="currentColor">
-        <path d="M0 10V6Q4 0 12 0H88Q96 0 100 6V10z" />
-      </svg>
     </section>
 
-    <!-- SEARCH BAR -->
-    <section class="relative z-20 -mt-24 px-5">
-      <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl shadow-teal/20 border border-slate-100">
-        <div id="tabs" class="flex overflow-x-auto px-4 border-b border-slate-100 text-sm font-semibold text-slate-500">
-          <button class="tab on px-5 py-4 whitespace-nowrap">Destinasi</button>
-          <button class="tab px-5 py-4 whitespace-nowrap">Aktivitas Surfing</button>
-          <button class="tab px-5 py-4 whitespace-nowrap">Paket Tour</button>
-          <button class="tab px-5 py-4 whitespace-nowrap">Promo</button>
+    <!-- ================= KEUNGGULAN ================= -->
+    <section id="surfing" class="section section--stats" aria-label="Keunggulan Krui.co">
+      <div class="container">
+        <div class="stats-band">
+          <div class="stat">
+            <strong>20+</strong>
+            <span>Spot wisata &amp; surf</span>
+            <small>Tersebar di sepanjang Pesisir Barat</small>
+          </div>
+          <div class="stat">
+            <strong>5.000+</strong>
+            <span>Wisatawan puas</span>
+            <small>Liburan yang layak diceritakan</small>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Harga terbaik</span>
+            <small>Garansi penawaran lokal tanpa biaya tersembunyi</small>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>Layanan ramah</span>
+            <small>Tim lokal siap membantu kapan saja</small>
+          </div>
         </div>
-        <form id="sf" class="grid md:grid-cols-5 gap-3 p-4 items-end">
-          <label class="block md:col-span-1 text-xs text-slate-500 font-semibold">Mau ke mana?
-            <select id="sw"
-              class="mt-1 w-full py-2 text-sm text-slate-900 bg-transparent border-b border-slate-200 focus:outline-none">
-              <option value="">Semua spot</option>
-              <option>Tanjung Setia</option>
-              <option>Pulau Pisang</option>
-              <option>Labuhan Jukung</option>
-              <option>Mandiri</option>
-              <option>Gigi Hiu</option>
-            </select></label>
-          <label class="block text-xs text-slate-500 font-semibold">Check In<input id="ci" type="date"
-              class="mt-1 w-full py-2 text-sm text-slate-900 border-b border-slate-200 focus:outline-none"></label>
-          <label class="block text-xs text-slate-500 font-semibold">Check Out<input id="co" type="date"
-              class="mt-1 w-full py-2 text-sm text-slate-900 border-b border-slate-200 focus:outline-none"></label>
-          <label class="block text-xs text-slate-500 font-semibold">Jumlah Tamu
-            <select id="gt"
-              class="mt-1 w-full py-2 text-sm text-slate-900 bg-transparent border-b border-slate-200 focus:outline-none">
-              <option>1 Dewasa</option>
-              <option selected>2 Dewasa</option>
-              <option>2 Dewasa, 1 Anak</option>
-              <option>4 Dewasa</option>
-              <option>6+ Rombongan</option>
-            </select></label>
-          <button class="py-3 rounded-lg bg-teal-mid hover:bg-teal text-white font-semibold">Cari</button>
-        </form>
       </div>
     </section>
 
-    <!-- DESTINASI -->
-    <section id="destinasi" class="max-w-7xl mx-auto px-5 pt-16 scroll-mt-20">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold flex items-center gap-3">Destinasi Populer <svg width="48" height="12"
-            viewBox="0 0 48 12" fill="none" stroke="#137A7F" stroke-width="2.500" stroke-linecap="round">
-            <path d="M2 6c4-6 8 6 12 0s8 6 12 0 8 6 12 0 6 4 8 2" />
-          </svg></h2>
-        <div class="flex items-center gap-2"><button class="arr w-9 h-9 rounded-full bg-teal text-white" data-t="dst"
-            data-d="-1" aria-label="Geser kiri">‹</button><button class="arr w-9 h-9 rounded-full bg-teal text-white"
-            data-t="dst" data-d="1" aria-label="Geser kanan">›</button></div>
-      </div>
-      <div id="dst" class="row"></div>
-    </section>
 
-    <!-- PAKET -->
-    <section id="paket" class="max-w-7xl mx-auto px-5 pt-16 scroll-mt-20">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold flex items-center gap-3">Paket Tour Populer <svg width="48" height="12"
-            viewBox="0 0 48 12" fill="none" stroke="#137A7F" stroke-width="2.500" stroke-linecap="round">
-            <path d="M2 6c4-6 8 6 12 0s8 6 12 0 8 6 12 0 6 4 8 2" />
-          </svg></h2>
-        <a href="#paket" id="all" class="text-sm font-semibold text-teal">Lihat semua paket →</a>
-      </div>
-      <p id="pinfo" class="hidden mb-4 text-sm text-teal font-semibold"></p>
-      <div id="pk" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- BANTUAN -->
-    <section id="kontak" class="max-w-7xl mx-auto px-5 pt-16 scroll-mt-20">
-      <div class="relative overflow-hidden rounded-3xl bg-teal text-white">
-        <img src="assets/images/banner-kontak.jpg" alt="" class="absolute inset-0 w-full h-full object-cover"
-          onerror="this.remove()">
-        <div class="absolute inset-0"
-          style="background:linear-gradient(90deg,#0F5C66 15%,rgba(15,92,102,.8) 50%,rgba(15,92,102,.25))"></div>
-        <div class="relative grid lg:grid-cols-2 gap-8 p-7 md:p-10 items-center">
+    <!-- ================= DESTINASI ================= -->
+    <section id="destinasi" class="section">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <p class="text-xs font-bold tracking-widest">KAMI SIAP MEMBANTU</p>
-            <h2 class="text-3xl font-extrabold mt-1">Butuh Bantuan?</h2>
-            <p class="mt-2 max-w-sm">Tim lokal Krui kami siap merencanakan liburan terbaik Anda.</p>
-            <div class="mt-5 flex items-center gap-5 flex-wrap"><a href="https://wa.me/6281234567890"
-                class="px-6 py-2.5 rounded-lg bg-white text-teal font-bold">Hubungi Kami</a><span
-                class="font-semibold">+62 812-3456-7890</span></div>
+            <span class="eyebrow">Destinasi</span>
+            <h2 class="section-title">Pantai dan spot yang bikin rindu kembali</h2>
+            <p class="section-lead">Dari ombak legendaris Tanjung Setia hingga senja Labuhan Jukung — pilih spot
+              favoritmu, lalu temukan paket yang pas.</p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-sm">
-            <div class="rounded-xl bg-white/15 backdrop-blur p-4">
-              <b class="block">Harga Terbaik</b>Garansi harga terbaik
-            </div>
-            <div class="rounded-xl bg-white/15 backdrop-blur p-4">
-              <b class="block">Layanan 24/7</b>Siap membantu kapan saja
-            </div>
-            <div class="rounded-xl bg-white/15 backdrop-blur p-4">
-              <b class="block">Booking Aman</b>Pesan dengan tenang
-            </div>
+          <div class="section-arrows">
+            <button type="button" class="arr" data-t="dst" data-d="-1" aria-label="Geser destinasi ke kiri">‹</button>
+            <button type="button" class="arr" data-t="dst" data-d="1" aria-label="Geser destinasi ke kanan">›</button>
           </div>
         </div>
+        <div id="dst" class="row"></div>
       </div>
     </section>
 
-    <!-- TESTIMONI -->
-    <section id="tentang" class="max-w-7xl mx-auto px-5 pt-16 scroll-mt-20">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold flex items-center gap-3">Apa Kata Wisatawan <svg width="48" height="12"
-            viewBox="0 0 48 12" fill="none" stroke="#137A7F" stroke-width="2.500" stroke-linecap="round">
-            <path d="M2 6c4-6 8 6 12 0s8 6 12 0 8 6 12 0 6 4 8 2" />
-          </svg></h2>
-      </div>
-      <div class="flex items-center gap-3">
-        <button class="arr shrink-0 w-10 h-10 rounded-full bg-teal text-white" data-t="tst" data-d="-1"
-          aria-label="Sebelumnya">‹</button>
-        <div id="tst" class="row flex-1"></div>
-        <button class="arr shrink-0 w-10 h-10 rounded-full bg-teal text-white" data-t="tst" data-d="1"
-          aria-label="Berikutnya">›</button>
+    <!-- ================= PAKET TOUR ================= -->
+    <section id="paket" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Paket Tour</span>
+            <h2 class="section-title">Rencana perjalanan pilihan</h2>
+            <p class="section-lead">Paket surfing, island hopping, dan ekowisata yang dikurasi tim lokal. Harga
+              transparan, jadwal fleksibel.</p>
+          </div>
+          <a href="#paket" id="all" class="link-more">Semua paket
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+        <p id="pinfo" class="hidden"></p>
+        <div id="pk"></div>
       </div>
     </section>
 
-    <!-- KEUNGGULAN -->
-    <section id="surfing" class="max-w-7xl mx-auto px-5 pt-10 scroll-mt-20">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#F8FAFC] border border-slate-100 rounded-2xl p-5">
-        <div>
-          <b class="block text-sm text-slate-900">20+ Spot Wisata &amp; Surf</b>
-          <span class="text-xs text-slate-500">Di sepanjang Pesisir Barat</span>
+    <!-- ================= TENTANG & GALERI ================= -->
+    <section id="tentang" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media">
+            <figure class="about-photo about-photo--main">
+              <img src="assets/images/tentang-krui.jpg" alt="Teluk dan garis pantai Pesisir Barat dilihat dari udara"
+                loading="lazy" decoding="async">
+            </figure>
+            <figure class="about-photo about-photo--sub">
+              <img src="assets/images/tentang-palem.jpg" alt="Pohon palem menjulang di langit cerah Krui"
+                loading="lazy" decoding="async">
+            </figure>
+            <div class="about-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <div><strong>Pesisir Barat</strong><span>Lampung, Indonesia</span></div>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="eyebrow">Tentang Krui</span>
+            <h2 class="section-title">Tempat hutan tropis bertemu ombak Samudra Hindia</h2>
+            <p>Krui adalah pintu masuk ke Pesisir Barat, Lampung — garis pantai panjang yang terkenal di kalangan
+              peselancar dunia karena ombak Tanjung Setia, sekaligus tenang untuk liburan keluarga.</p>
+            <p>Bersama warga lokal, kami merangkai perjalanan yang dekat dengan alam: belajar surfing, menyeberang
+              ke Pulau Pisang, menyusuri hutan TNBBS, dan menutup hari dengan senja di Labuhan Jukung.</p>
+            <ul class="about-points">
+              <li>
+                <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 12 4 4 10-10" />
+                  </svg></span>
+                <div><strong>Ombak untuk semua level</strong><span>Tanjung Setia, Way Jambu, hingga Pantai
+                    Mandiri.</span></div>
+              </li>
+              <li>
+                <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 12 4 4 10-10" />
+                  </svg></span>
+                <div><strong>Alam yang masih asli</strong><span>Pulau kecil, hutan tropis, dan pantai yang
+                    lapang.</span></div>
+              </li>
+              <li>
+                <span class="point-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 12 4 4 10-10" />
+                  </svg></span>
+                <div><strong>Dikelola tim lokal</strong><span>Pemandu, penginapan, dan kuliner dari warga Pesisir
+                    Barat.</span></div>
+              </li>
+            </ul>
+            <a href="#kontak" class="btn btn-dark">Rencanakan Perjalanan
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div>
-          <b class="block text-sm text-slate-900">Jaminan Harga Terbaik</b>
-          <span class="text-xs text-slate-500">Dapatkan penawaran terbaik</span>
-        </div>
-        <div>
-          <b class="block text-sm text-slate-900">Dipercaya 5.000+ Wisatawan</b>
-          <span class="text-xs text-slate-500">Liburan tak terlupakan</span>
-        </div>
-        <div>
-          <b class="block text-sm text-slate-900">Pembayaran Aman &amp; Mudah</b>
-          <span class="text-xs text-slate-500">100% aman dan terpercaya</span>
+
+
+        <div class="gallery-grid" aria-label="Galeri foto Krui">
+          <figure class="gallery-item">
+            <img src="assets/images/galeri-surf.jpg" alt="Peselancar melintasi ombak biru" loading="lazy"
+              decoding="async">
+            <figcaption><span>Surfing</span><strong>Ombak Tanjung Setia</strong></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/images/galeri-pantai.jpg" alt="Pantai berpasir putih dengan air laut jernih"
+              loading="lazy" decoding="async">
+            <figcaption><span>Pantai</span><strong>Pasir putih Pesisir Barat</strong></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/images/galeri-sunset.jpg" alt="Siluet pohon palem saat matahari terbenam" loading="lazy"
+              decoding="async">
+            <figcaption><span>Senja</span><strong>Sunset khas Krui</strong></figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--wide">
+            <img src="assets/images/galeri-pesisir.jpg" alt="Garis pantai Pesisir Barat dari ketinggian"
+              loading="lazy" decoding="async">
+            <figcaption><span>Pesisir</span><strong>Garis pantai dari udara</strong></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- PANDUAN & FAQ -->
-    <section id="faq" class="max-w-7xl mx-auto px-5 pt-14 scroll-mt-20">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold flex items-center gap-3">Panduan &amp; FAQ <svg width="48" height="12"
-            viewBox="0 0 48 12" fill="none" stroke="#137A7F" stroke-width="2.500" stroke-linecap="round">
-            <path d="M2 6c4-6 8 6 12 0s8 6 12 0 8 6 12 0 6 4 8 2" />
-          </svg></h2>
-      </div>
-      <div class="grid md:grid-cols-2 gap-4">
-        <details class="faq-item rounded-2xl border p-4">
-          <summary class="font-semibold text-slate-900 cursor-pointer">Bagaimana cara menuju Krui, Pesisir Barat?
-          </summary>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Dari Bandar Lampung, perjalanan darat memakan waktu
-            sekitar 5–6 jam melalui jalur barat. Alternatif lebih cepat adalah penerbangan ke Bandara Muhammad Taufiq
-            Kiemas di Krui.</p>
-        </details>
-        <details class="faq-item rounded-2xl border p-4">
-          <summary class="font-semibold text-slate-900 cursor-pointer">Kapan waktu terbaik untuk surfing di Tanjung
-            Setia?</summary>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Musim ombak terbaik biasanya berlangsung antara April
-            hingga Oktober dengan ketinggian ombak yang konsisten untuk peselancar pemula hingga profesional.</p>
-        </details>
-        <details class="faq-item rounded-2xl border p-4">
-          <summary class="font-semibold text-slate-900 cursor-pointer">Bagaimana cara menyeberang ke Pulau Pisang?
-          </summary>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Penyeberangan menggunakan perahu jukung dari Dermaga
-            Kuala Stabas atau Pantai Tembakak dengan waktu tempuh sekitar 15–20 menit tergantung kondisi ombak.</p>
-        </details>
-        <details class="faq-item rounded-2xl border p-4">
-          <summary class="font-semibold text-slate-900 cursor-pointer">Bagaimana cara memesan paket tour?</summary>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Pilih paket yang diinginkan lalu klik tombol <b>Pesan /
-              Detail</b> untuk terhubung langsung dengan tim lokal melalui WhatsApp.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section id="blog" class="max-w-7xl mx-auto px-5 py-10 scroll-mt-20">
-      <div class="rounded-3xl bg-teal text-white p-6 md:p-8 flex flex-col lg:flex-row items-center gap-6">
-        <div class="w-16 h-16 shrink-0 rounded-full bg-white/15 flex items-center justify-center"><svg
-            class="w-8 h-8 text-gold" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
-          </svg></div>
-        <div class="flex-1 text-center lg:text-left">
-          <h2 class="text-xl font-bold">Berlangganan Info Promo Krui</h2>
-          <p class="text-sm mt-1">Dapatkan promo paket tour, kabar musim ombak, dan tips wisata langsung di inbox Anda.
-          </p>
+    <!-- ================= ULASAN ================= -->
+    <section id="ulasan" class="testimonial-section">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <div>
+            <span class="eyebrow eyebrow--light">Ulasan Wisatawan</span>
+            <h2 class="section-title">Cerita yang pulang dari Krui</h2>
+            <p class="section-lead">Ribuan wisatawan sudah merasakan ombak dan keramahan Pesisir Barat. Ini kata
+              mereka.</p>
+          </div>
+          <div class="section-arrows">
+            <button type="button" class="arr" data-t="tst" data-d="-1" aria-label="Ulasan sebelumnya">‹</button>
+            <button type="button" class="arr" data-t="tst" data-d="1" aria-label="Ulasan berikutnya">›</button>
+          </div>
         </div>
-        <form id="nl" class="flex w-full lg:w-auto flex-col sm:flex-row gap-3"><input id="em" type="email" required
-            placeholder="Masukkan alamat email"
-            class="px-4 py-3 rounded-lg text-slate-900 w-full sm:w-72 focus:outline-none"><button
-            class="px-7 py-3 rounded-lg bg-teal-mid hover:bg-[#0c4a52] border border-white/40 font-semibold">Subscribe</button>
-        </form>
+        <div id="tst" class="row"></div>
       </div>
-      <p id="nlm" class="text-center text-sm font-semibold text-teal mt-3 min-h-5"></p>
     </section>
 
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <span class="eyebrow eyebrow--light">Butuh Bantuan?</span>
+            <h2 class="section-title">Siap merencanakan liburan ke Krui?</h2>
+            <p>Ceritakan tanggal, jumlah tamu, dan gaya liburanmu. Tim lokal kami akan menyusun itinerary dan
+              penawaran terbaik lewat WhatsApp.</p>
+            <div class="contact-actions">
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn btn-sunset">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.58-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42" />
+                </svg>
+                Hubungi via WhatsApp
+              </a>
+              <a href="tel:+6281234567890" class="contact-phone">+62 812-3456-7890</a>
+            </div>
+            <div class="perks">
+              <div class="perk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v6c0 4.2-3 7.5-7 9-4-1.5-7-4.8-7-9V6l7-3z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <div><strong>Harga Terbaik</strong><span>Garansi penawaran lokal</span></div>
+              </div>
+              <div class="perk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <div><strong>Layanan 24/7</strong><span>Respons cepat kapan saja</span></div>
+              </div>
+              <div class="perk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                <div><strong>Booking Aman</strong><span>Konfirmasi jelas &amp; transparan</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-media">
+            <img src="assets/images/banner-kontak.jpg" alt="Pantai tropis Krui saat matahari terbenam" loading="lazy"
+              decoding="async">
+            <div class="contact-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <div><strong>Krui, Pesisir Barat</strong><span>Lampung 34871</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Panduan &amp; FAQ</span>
+            <h2 class="section-title">Hal yang sering ditanyakan</h2>
+            <p class="section-lead">Persiapan sebelum berangkat ke Pesisir Barat — dari rute perjalanan sampai cara
+              memesan paket.</p>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Bagaimana cara menuju Krui, Pesisir Barat?</summary>
+            <p>Dari Bandar Lampung, perjalanan darat memakan waktu sekitar 5–6 jam melalui jalur barat. Alternatif
+              lebih cepat adalah penerbangan ke Bandara Muhammad Taufiq Kiemas di Krui.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kapan waktu terbaik untuk surfing di Tanjung Setia?</summary>
+            <p>Musim ombak terbaik biasanya berlangsung antara April hingga Oktober dengan ketinggian ombak yang
+              konsisten untuk peselancar pemula hingga profesional.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana cara menyeberang ke Pulau Pisang?</summary>
+            <p>Penyeberangan menggunakan perahu jukung dari Dermaga Kuala Stabas atau Pantai Tembakak dengan waktu
+              tempuh sekitar 15–20 menit tergantung kondisi ombak.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana cara memesan paket tour?</summary>
+            <p>Pilih paket yang diinginkan lalu klik tombol <b>Lihat Detail</b> untuk melihat rincian, atau langsung
+              tekan <b>Pesan WA</b> untuk terhubung dengan tim lokal melalui WhatsApp.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section id="newsletter" class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </div>
+          <div class="newsletter-copy">
+            <h2 class="section-title">Kabar ombak &amp; promo, langsung ke inbox</h2>
+            <p>Dapatkan promo paket tour, info musim ombak, dan tips wisata Pesisir Barat. Tanpa spam.</p>
+          </div>
+          <form id="nl" class="newsletter-form">
+            <input id="em" type="email" required placeholder="Masukkan alamat email" aria-label="Alamat email">
+            <button type="submit" class="btn btn-sunset">Berlangganan</button>
+          </form>
+          <p id="nlm" class="newsletter-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
   </main>
-  <!-- FOOTER -->
-  <footer class="bg-navy text-white pt-14 pb-7">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-8 text-sm">
-      <div class="lg:col-span-1">
-        <div class="font-extrabold text-2xl tracking-tight">Krui<span class="text-gold">.co</span></div>
-        <p class="mt-3 text-slate-300 leading-relaxed">Partner wisata Anda di Krui, Pesisir Barat, Lampung. Surfing
-          kelas dunia, pantai perawan, dan ekowisata terbaik.</p>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="Krui.co — Beranda">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandGradF" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#137A7F" />
+                  <stop offset="1" stop-color="#0F5C66" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#brandGradF)" />
+              <circle cx="27.5" cy="12.5" r="4.5" fill="#F4B860" />
+              <path d="M6 24.5c4.2-3.6 8.2-3.6 12.4 0s8.2 3.6 12.4 0c.9-.8 1.8-1.2 2.7-1.3" fill="none"
+                stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M6 31c4.2-3.6 8.2-3.6 12.4 0s8.2 3.6 12.4 0" fill="none" stroke="#9FE0DB" stroke-width="2.2"
+                stroke-linecap="round" opacity=".85" />
+            </svg>
+            <span class="brand-name">Krui<span>.co</span></span>
+          </a>
+          <p>Partner wisata lokal di Krui, Pesisir Barat, Lampung. Surfing kelas dunia, pantai yang lapang, dan
+            ekowisata yang bertanggung jawab.</p>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="footer-wa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+            </svg>
+            +62 812-3456-7890
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Jelajahi</h3>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#destinasi">Destinasi</a></li>
+            <li><a href="#paket">Paket Tour</a></li>
+            <li><a href="#tentang">Tentang Krui</a></li>
+            <li><a href="#ulasan">Ulasan</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Layanan</h3>
+          <ul>
+            <li><a href="#paket">Surf Camp</a></li>
+            <li><a href="#paket">Paket Pulau Pisang</a></li>
+            <li><a href="#paket">Ekowisata TNBBS</a></li>
+            <li><a href="#kontak">Penginapan &amp; Sewa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kontak</h3>
+          <ul class="footer-contact">
+            <li><span>WhatsApp</span><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">+62
+                812-3456-7890</a></li>
+            <li><span>Lokasi</span>Krui, Pesisir Barat, Lampung 34871</li>
+            <li><span>Jam layanan</span>Setiap hari, 07.00–21.00 WIB</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3 class="font-bold text-white mb-3">Quick Links</h3>
-        <ul class="space-y-2 text-slate-300">
-          <li><a href="#home" class="hover:text-gold">Home</a></li>
-          <li><a href="#tentang" class="hover:text-gold">Tentang Kami</a></li>
-          <li><a href="#destinasi" class="hover:text-gold">Destinasi</a></li>
-          <li><a href="#paket" class="hover:text-gold">Paket Tour</a></li>
-          <li><a href="#kontak" class="hover:text-gold">Kontak</a></li>
-        </ul>
+
+      <div class="footer-bottom">
+        <p>© 2026 Krui.co. Hak cipta dilindungi.</p>
+        <div class="footer-credit">
+          <span class="credit-tag">TA-PBO-IF25B-PESIBAR</span>
+          <span class="credit-team">Tim: <strong>ivennnnnnnn</strong> &amp; <strong>bellakarunia</strong></span>
+        </div>
       </div>
-      <div>
-        <h3 class="font-bold text-white mb-3">Layanan</h3>
-        <ul class="space-y-2 text-slate-300">
-          <li>Surf Camp</li>
-          <li>Sewa Motor / Mobil</li>
-          <li>Paket Pulau Pisang</li>
-          <li>Penginapan</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="font-bold text-white mb-3">Destinasi Utama</h3>
-        <ul class="space-y-2 text-slate-300">
-          <li>Tanjung Setia</li>
-          <li>Pulau Pisang</li>
-          <li>Labuhan Jukung</li>
-          <li>Pantai Mandiri</li>
-          <li>Gigi Hiu Kelumbayan</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="font-bold text-white mb-3">Kontak Kami</h3>
-        <ul class="space-y-2 text-slate-300">
-          <li>+62 812-3456-7890</li>
-          <li>Krui, Pesisir Barat, Lampung 34871</li>
-        </ul>
-      </div>
-    </div>
-    <div
-      class="max-w-7xl mx-auto px-5 sm:px-6 mt-10 pt-5 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-slate-300">
-      <span>© 2026 Krui.co. Hak cipta dilindungi.</span>
-      <span class="font-semibold text-white">TA-PBO-IF25B-PESIBAR · Tim TA PBO IF25B</span>
-      <span>Kebijakan Privasi &nbsp;|&nbsp; Syarat &amp; Ketentuan</span>
     </div>
   </footer>
 
-  <!-- MODAL VIDEO -->
+  <!-- ================= MODAL VIDEO ================= -->
   <div id="vm" class="hidden fixed inset-0 z-[60] bg-black/85 items-center justify-center p-4" role="dialog"
     aria-modal="true" aria-label="Video wisata Krui">
     <div class="w-full max-w-3xl">
-      <div class="flex justify-end mb-2"><button id="vc" class="text-white text-3xl leading-none"
-          aria-label="Tutup">×</button></div>
-      <div class="aspect-video bg-black rounded-xl overflow-hidden" id="vb"></div>
+      <div class="flex justify-end mb-2">
+        <button type="button" id="vc" class="vm-close" aria-label="Tutup video">&times;</button>
+      </div>
+      <div class="aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl" id="vb"></div>
     </div>
   </div>
 

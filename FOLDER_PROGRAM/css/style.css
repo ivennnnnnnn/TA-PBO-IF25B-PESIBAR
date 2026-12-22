@@ -3,6 +3,8 @@
   --ocean-deep: #071e2e;
   --ocean: #0f5c66;
   --ocean-light: #137a7f;
+  --ocean-soft: #eef7f8;
+  --ocean-border: rgb(15 92 102 / 14%);
   --sand: #f4c430;
 }
 
@@ -65,8 +67,41 @@ button:active {
   max-width: 80rem;
 }
 
+#nav nav a {
+  position: relative;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
 #nav nav a:hover {
   color: var(--sand);
+}
+
+#surfing > div {
+  background: var(--ocean-soft);
+  border-color: var(--ocean-border);
+}
+
+#surfing > div > div {
+  padding: 0.5rem;
+  border-radius: 0.875rem;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+#surfing > div > div:hover {
+  background: rgb(255 255 255 / 75%);
+  transform: translateY(-2px);
+}
+
+#pk > *,
+#dst > *,
+#tst > * {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+#pk > *:hover,
+#dst > *:hover,
+#tst > *:hover {
+  transform: translateY(-4px);
 }
 
 #mm {

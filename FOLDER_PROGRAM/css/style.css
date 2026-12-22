@@ -178,6 +178,91 @@ button:active {
   box-shadow: 0 16px 24px rgb(7 30 46 / 18%);
 }
 
+@media (min-width: 1024px) {
+  /* 1. Grounded, crisp editorial search bar below hero */
+  #home + section {
+    margin-top: 0;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+    background: var(--sand-bg);
+  }
+
+  #home + section > div {
+    max-width: 80rem;
+    box-shadow: none;
+    border: 1px solid var(--ocean-border);
+    border-radius: 1rem;
+    background: var(--sand-card);
+  }
+
+  /* 2. Destinasi: 4-column editorial gallery grid instead of narrow strip */
+  #dst {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    overflow: visible;
+  }
+
+  #dst .dc {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  #dst .dc:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+  }
+
+  #destinasi .arr {
+    display: none;
+  }
+
+  /* 3. Paket Tour: spacious 2-column editorial cards */
+  #pk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  #pk article {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    min-height: 15rem;
+  }
+
+  #pk article > div:first-child {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  #pk article > div:last-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+  }
+
+  /* 4. Testimoni: clean 3-column editorial quote grid */
+  #tst {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    overflow: visible;
+  }
+
+  #tst > div {
+    width: 100%;
+    border-radius: 0.75rem;
+    border-top: 3px solid var(--ocean);
+    background: var(--sand-card);
+    padding: 1.5rem;
+  }
+
+  #tentang .arr {
+    display: none;
+  }
+}
+
 #konten-utama section[id] {
   scroll-margin-top: 5rem;
 }

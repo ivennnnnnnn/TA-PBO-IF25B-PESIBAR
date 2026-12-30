@@ -17,10 +17,10 @@ const KONFIG = {
 
 // Slide hero (slider utama)
 const HERO = [
-  { file: 'assets/images/hero-1.jpg', alt: 'Pantai berpasir putih dengan air laut toska dan pohon kelapa di Pesisir Barat' },
-  { file: 'assets/images/hero-2.jpg', alt: 'Peselancar melesat di dalam gulungan ombak biru Tanjung Setia' },
-  { file: 'assets/images/hero-3.jpg', alt: 'Teluk tersembunyi dengan tebing batu dan air laut jernih' },
-  { file: 'assets/images/hero-4.jpg', alt: 'Matahari terbenam di balik ombak Samudra Hindia' }
+  { file: 'assets/images/hero-1.jpg', alt: 'Pantai berpasir putih, perahu jukung, dan perbukitan di Pulau Pisang, Pesisir Barat' },
+  { file: 'assets/images/hero-2.jpg', alt: 'Ombak Samudra Hindia menyapu pantai berpasir di Pesisir Barat' },
+  { file: 'assets/images/hero-3.jpg', alt: 'Teluk berbatu dengan air laut jernih dan pulau karang di Pulau Pisang, Pesisir Barat' },
+  { file: 'assets/images/hero-4.jpg', alt: 'Matahari terbenam di balik siluet pohon kelapa di tepi Samudra Hindia' }
 ];
 
 // Kategori filter kartu destinasi (urutan tampil di filter bar)

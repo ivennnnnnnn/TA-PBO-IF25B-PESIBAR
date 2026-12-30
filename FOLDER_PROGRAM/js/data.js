@@ -9,9 +9,9 @@ const KONFIG = {
   wa: '6281234567890',
   teleponTampil: '+62 812-3456-7890',
   email: 'halo@krui.co',
-  // Video profil wisata Krui — YouTube CNN Indonesia "Surga Tersembunyi di Krui, Pesisir Barat Lampung"
-  // (https://www.youtube.com/watch?v=9w8PDh0hlyY)
-  videoUrl: 'https://www.youtube.com/embed/9w8PDh0hlyY',
+  // Video profil wisata Krui — YouTube iTrip ID "Pantai Krui Lampung, Spot Surfing Kelas Dunia dengan Ombak Spektakuler!"
+  // (https://www.youtube.com/watch?v=pCoERtg9e-c)
+  videoUrl: 'https://www.youtube.com/embed/pCoERtg9e-c',
   alamat: 'Krui, Pesisir Barat, Lampung 34871',
   jamLayanan: 'Setiap hari, 07.00–21.00 WIB'
 };

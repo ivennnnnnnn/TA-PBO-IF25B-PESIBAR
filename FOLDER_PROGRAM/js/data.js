@@ -9,8 +9,9 @@ const KONFIG = {
   wa: '6281234567890',
   teleponTampil: '+62 812-3456-7890',
   email: 'halo@krui.co',
-  // Isi dengan URL embed YouTube bila video profil sudah siap, contoh: https://www.youtube.com/embed/XXXXX
-  videoUrl: '',
+  // Video profil wisata Krui — YouTube CNN Indonesia "Surga Tersembunyi di Krui, Pesisir Barat Lampung"
+  // (https://www.youtube.com/watch?v=9w8PDh0hlyY)
+  videoUrl: 'https://www.youtube.com/embed/9w8PDh0hlyY',
   alamat: 'Krui, Pesisir Barat, Lampung 34871',
   jamLayanan: 'Setiap hari, 07.00–21.00 WIB'
 };

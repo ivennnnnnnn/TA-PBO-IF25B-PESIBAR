@@ -921,6 +921,11 @@ const vbEl = $('#vb');
 function bukaVideo() {
   if (!vmEl || !vbEl) return;
   if (KONFIG.videoUrl) {
+    // Dari file:// YouTube menolak embed (Error 153: tanpa referer), jadi buka langsung di tab baru.
+    if (location.protocol === 'file:') {
+      window.open(KONFIG.videoUrl.replace('/embed/', '/watch?v='), '_blank', 'noopener');
+      return;
+    }
     const url = /autoplay=/.test(KONFIG.videoUrl)
       ? KONFIG.videoUrl
       : `${KONFIG.videoUrl}${KONFIG.videoUrl.includes('?') ? '&' : '?'}autoplay=1`;
